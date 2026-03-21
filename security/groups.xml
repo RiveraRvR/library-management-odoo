@@ -1,0 +1,33 @@
+<odoo>
+    <!-- 👨‍💼 Bibliotecario -->
+    <record id="group_library_manager" model="res.groups">
+        <field name="name">Bibliotecario</field>
+    </record>
+
+    <!-- 👤 Usuario Público -->
+    <record id="group_library_user" model="res.groups">
+        <field name="name">Usuario Público</field>
+    </record>
+
+       <record id="rule_book_public_user" model="ir.rule">
+        <field name="name">Libros: solo disponibles para usuario público</field>
+        <field name="model_id" search="[('model','=','library.book')]"/>
+        <field name="groups" eval="[(4, ref('group_library_user'))]"/>
+        <field name="domain_force">[('state','=','available')]</field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">0</field>
+        <field name="perm_create">0</field>
+        <field name="perm_unlink">0</field>
+    </record>
+ 
+     <record id="rule_loan_public_user" model="ir.rule">
+        <field name="name">Préstamos: sin acceso para usuario público</field>
+        <field name="model_id" search="[('model','=','library.loan')]"/>
+        <field name="groups" eval="[(4, ref('group_library_user'))]"/>
+        <field name="domain_force">[(0,'=',1)]</field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">0</field>
+        <field name="perm_create">0</field>
+        <field name="perm_unlink">0</field>
+    </record>
+</odoo>

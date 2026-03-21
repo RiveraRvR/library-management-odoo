@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_book_manager,access_book_manager,model_library_book,library_management.group_library_manager,1,1,1,1
+access_loan_manager,access_loan_manager,model_library_loan,library_management.group_library_manager,1,1,1,1
+access_partner_manager,access_partner_manager,base.model_res_partner,library_management.group_library_manager,1,1,1,1
+access_book_user,access_book_user,model_library_book,library_management.group_library_user,1,0,0,0
+access_loan_user,access_loan_user,model_library_loan,library_management.group_library_user,1,0,0,0

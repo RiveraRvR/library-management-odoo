@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_library_form" model="ir.ui.view">
+        <field name="name">res.partner.library.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="is_library_member"/>
+                <field name="member_code" invisible="not is_library_member"/>
+                <field name="membership_date" invisible="not is_library_member"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
